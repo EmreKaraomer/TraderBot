@@ -1,0 +1,114 @@
+system:
+  name: "TraderKaraKartal"
+  min_history_years: 1
+  
+data:
+  source: "local"  # or "api"
+  data_dir: "./data"
+  adjusted_prices: true
+  
+macro_filter:
+  index_symbol: "XU100"
+  ema_fast: 50
+  ema_slow: 200
+  rsi_threshold: 45
+  adx_threshold: 18
+  adx_disable_threshold: 15
+
+fundamental:
+  weights:
+    profitability: 0.30
+    growth: 0.25
+    valuation: 0.25
+    financial_health: 0.20
+  
+  thresholds:
+    short_term: 60
+    mid_term: 65
+    long_term: 70
+  
+  winsorize_limits: [0.05, 0.95]
+
+technical:
+  short_term:
+    horizon_days: [3, 15]
+    ema_fast: 20
+    ema_slow: 50
+    rsi_entry: 40
+    rsi_exit: 70
+    volume_multiplier: 1.2
+    fib_levels: [0.382, 0.5]
+    atr_stop: 2
+    risk_reward: 2
+    
+  mid_term:
+    horizon_days: [30, 90]
+    ema_fast: 50
+    ema_slow: 200
+    breakout_days: 60
+    adx_threshold: 20
+    volume_multiplier: 1.5
+    relative_strength: 1.2
+    atr_stop: 3
+    risk_reward: 3
+    
+  long_term:
+    horizon_days: [90, 365]
+    ema_fast: 100
+    ema_slow: 200
+    consolidation_days: 120
+    rsi_range: [55, 65]
+    adx_threshold: 25
+    atr_stop: 4
+    risk_reward: 5
+
+scoring:
+  weights:
+    trend: 0.40
+    momentum: 0.25
+    volume: 0.20
+    structure: 0.15
+  signal_threshold: 70
+
+risk:
+  max_position_pct: 10
+  max_sector_pct: 20
+  risk_per_trade:
+    short_term: 0.01
+    mid_term: 0.02
+    long_term: 0.03
+  
+portfolio:
+  capital_allocation:
+    short_term: 0.30
+    mid_term: 0.40
+    long_term: 0.30
+  
+  ranking_weights:
+    fundamental_score: 0.30
+    relative_strength: 0.25
+    trend_slope: 0.25
+    volume_expansion: 0.20
+
+backtest:
+  initial_capital: 100000
+  commission_rate: 0.001
+  slippage_pct: 0.0005
+  
+walk_forward:
+  train_years: 3
+  test_years: 1
+  step_years: 1
+
+ml:
+  enabled: false
+  model_type: "xgboost"
+  probability_threshold: 0.6
+  use_bayesian_optimization: true
+
+live_trading:
+  enabled: true
+  scan_interval_minutes: 5
+  market_open_time: "09:30"
+  market_close_time: "18:00"
+  auto_trade: true  # false yaparsanız sadece bildirim gönderir, işlem yapmaz
