@@ -100,10 +100,10 @@ pip3 install -r requirements.txt
 
 ```bash
 # Telegram Bot Token (BotFather'dan aldığınız)
-TELEGRAM_BOT_TOKEN=8348472756:AAHHv8DXWbFKkUMqB4ibRkcOyKV81fOSxAY
+TELEGRAM_BOT_TOKEN=
 
 # Admin User IDs (virgülle ayırın)
-TELEGRAM_ADMIN_IDS=1593084956
+TELEGRAM_ADMIN_IDS=
 
 # Bildirimler
 ENABLE_NOTIFICATIONS=true
